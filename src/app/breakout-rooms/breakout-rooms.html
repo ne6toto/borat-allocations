@@ -1,0 +1,30 @@
+<app-allocation-results [allocationList]="allocationExample"/>
+<div class="max-auto container mt-3 pt-2 pb-5" style="background-color:aliceblue">
+
+    <div class="container-fluid" >
+  
+            <h3>Your requirements</h3>
+  
+    </div>
+  
+    <div class="container-fluid" >
+        <form>
+            <div class="form-group mt-3">
+  
+                <input type="number" class="form-control form-control-lg mt-3 mb-3" id="participantsForm" onchange="updateURL()" placeholder="Class size">
+                <input type="number" class="form-control form-control-lg mt-3 mb-3" id="roundsForm" onchange="updateURL()" placeholder="Number of rounds">
+  
+            </div>
+        </form>
+  
+        <div class="d-flex justify-content-center">
+            <a href="/allocate/9over3" id="QueryButton" type="button" class="btn btn-lg btn-primary">
+              Find allocations
+            </a>
+          </div>
+  
+  
+    </div>
+  
+</div>
+  

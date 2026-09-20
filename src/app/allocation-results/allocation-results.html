@@ -1,0 +1,27 @@
+<div class="max-auto container pt-3 pb-3 mt-5" style="background-color:hotpink">
+        
+    <div class="container-fluid" >
+
+      <!-- <h3>Matching Allocations for {{allocation().numberOfParticipants}} participants over {{allocation().numberOfRounds}} rounds</h3> -->
+
+    </div>
+
+    <div class="container-fluid mb-3" >
+
+        <div id="accordion">
+            <p>We have {{allocations|length}} possible allocation(s):</p>
+            @for (allocation of allocationList(); track $index) {
+                <app-allocation-tile [allocation]="allocation" />
+            }
+            @empty {
+                <p>We have no allocations for those specifications, try with different parameters below.</p>
+            }
+        </div>
+    </div> 
+  
+    <div class="d-flex justify-content-center">
+      <a href="/allocate/." type="button" class="btn btn-danger align-self-center">
+        Clear search
+      </a>
+    </div>  
+  </div>

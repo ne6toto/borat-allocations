@@ -1,0 +1,34 @@
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0">
+        <button class="btn btn-link" data-toggle="collapse" aria-expanded="false">
+            {{allocation().matching}}
+        </button>
+        </h5>
+    </div>
+    <div class="collapse" data-parent="#accordion">
+        <div class="card-body">
+            <p>{{allocation().display}}</p>
+            <p>Options:</p>  
+            <div class="container">
+                <div class="row">
+                    <div class="col text-center">
+                        <a type="button" class="btn btn-success" href="">
+                            Download allocation
+                        </a>
+                    </div>
+                    <!-- <div class="col text-center">
+                        <a type="button" class="btn btn-success">
+                        Import addresses from file
+                        </a>
+                    </div> -->
+                    <div class="col text-center">
+                        <a type="button" class="btn btn-success" href="">
+                            Parse email addresses
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
