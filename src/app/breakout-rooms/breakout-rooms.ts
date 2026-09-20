@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { AllocationResults } from '../allocation-results/allocation-results';
 import { Allocation } from '../allocation';
 
@@ -6,6 +6,7 @@ import { Allocation } from '../allocation';
   selector: 'app-breakout-rooms',
   imports: [AllocationResults],
   templateUrl: './breakout-rooms.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './breakout-rooms.scss'
 })
 export class BreakoutRooms {
