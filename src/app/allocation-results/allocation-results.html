@@ -9,7 +9,7 @@
     <div class="container-fluid mb-3" >
 
         <div id="accordion">
-            <p>We have {{allocations|length}} possible allocation(s):</p>
+            <!-- <p>We have {{allocationList()|length}} possible allocation(s):</p> -->
             @for (allocation of allocationList(); track $index) {
                 <app-allocation-tile [allocation]="allocation" />
             }

@@ -1,0 +1,70 @@
+<div class="max-auto container pt-3 pb-3 mt-5" style="background-color:hotpink">
+
+    <div class="container-fluid mb-3">
+        <h3>The allocation schedule is {{allocation?.display}}</h3>
+        <p>This allocation schedule can be re-created using student email addresses rather than numbers. The uploaded file should comprise a single line of text, with email addresses separated by a comma. There must be exactly the same number of email addresses as your class size.</p>
+    <div class="mt-4"></div>
+
+    <div id="accordion">
+        <div class="card">
+            <div class="card-header" id="headingOne">
+                <h5 class="mb-0">
+                    <button class="btn btn-link" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Upload file
+                    </button>
+                </h5>
+            </div>
+            <div id="collapseOne" class="collapse" aria-labelledby="headingOne" data-parent="#accordion">
+                <div class="card-body">
+                    <p>Upload a file of email addresses for each participant as a comma-separated list</p>
+                        <div class="input-group mb-3">
+                            <div class="custom-file">
+                                <!-- <form action="{% url 'parse_upload' alloc.id %}" method="post" enctype="multipart/form-data">
+                                    {% csrf_token %}
+                                    {% for element in upload_form %}
+                                    {{ element }}
+                                    {% endfor %}
+                                    <input type="submit" value="Upload">
+                                </form> -->
+                            </div>
+                        </div>  
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header" id="headingTwo">
+                    <h5 class="mb-0">
+                        <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Enter manually
+                        </button>
+                    </h5>
+                </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                <div class="card-body">
+                    <p>Type in an email address for each participant as a comma-separated list</p>
+                        <div class="input-group mb-3">
+                            <section class="listing-apply">
+                                <h2 class="section-heading">Type in an email address for each participant as a comma-separated list</h2>
+                                <form [formGroup]="manualForm" (submit)="submitManualAddresses()">
+
+                                <label for="emails">Email</label>
+                                <input id="emails" type="text" formControlName="emails" />
+                                <button type="submit" class="primary">Parse text</button>
+                                </form>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <!-- <a href="/allocate/." type="button" class="btn btn-primary align-self-center">
+            Clear search
+        </a> -->
+        <a [routerLink]="['/']">
+            Clear search
+        </a>
+    </div>  
+</div> 

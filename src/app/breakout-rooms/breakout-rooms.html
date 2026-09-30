@@ -1,4 +1,4 @@
-<app-allocation-results [allocationList]="allocationExample"/>
+<app-allocation-results [allocationList]="filteredAllocationList"/>
 <div class="max-auto container mt-3 pt-2 pb-5" style="background-color:aliceblue">
 
     <div class="container-fluid" >
@@ -10,13 +10,12 @@
     <div class="container-fluid" >
         <form>
             <div class="form-group mt-3">
-  
-                <input type="number" class="form-control form-control-lg mt-3 mb-3" id="participantsForm" onchange="updateURL()" placeholder="Class size">
+                <input type="number" placeholder="Class size" #participants>
                 <input type="number" class="form-control form-control-lg mt-3 mb-3" id="roundsForm" onchange="updateURL()" placeholder="Number of rounds">
   
             </div>
         </form>
-  
+        <button class="primary" type="button" (click)="filterResults(participants.value)">Find Allocations</button>
         <div class="d-flex justify-content-center">
             <a href="/allocate/9over3" id="QueryButton" type="button" class="btn btn-lg btn-primary">
               Find allocations

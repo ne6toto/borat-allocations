@@ -44,7 +44,16 @@ The constructions used in this paper are also the subject of the following paper
 
 </div>
 
-<app-breakout-rooms />
+    <main>
+      <a [routerLink]="['/']">
+        <header class="brand-name">
+          <img class="brand-logo" src="/public/logo.svg" alt="logo" aria-hidden="true" />
+        </header>
+      </a>
+      <section class="content">
+        <router-outlet />
+      </section>
+    </main>
 
 <div class="max-auto container mt-3">
   <div class="row">

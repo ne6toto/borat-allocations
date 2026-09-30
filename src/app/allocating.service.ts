@@ -1,11 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Service } from '@angular/core';
 import { Allocation } from './allocation';
 
-@Injectable({
-  providedIn: 'root'
-})
-export class Allocating {
-
+@Service()
+export class AllocatingService {
+    
   allocationExample: Allocation[] = [{
       id: 1,
       numberOfParticipants: 12,
@@ -31,7 +29,14 @@ export class Allocating {
       return this.allocationExample;
     }
   
-    getHousingLocationByNumberParticipants(num: number): Allocation | undefined {
-      return this.allocationExample.find((allocation) => allocation.numberOfParticipants === num);
+    getAllocationById(num: number): Allocation | undefined {
+      return this.allocationExample.find((allocation) => allocation.id === num);
     }
+
+    submitEmailAddresses(emailList: string) {
+      console.log(
+        `Email addresses received: emails: ${emailList}.`,
+      );
+    }
+
 }
