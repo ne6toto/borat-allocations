@@ -14,12 +14,14 @@ export class BreakoutRooms {
 
   allocatingService: AllocatingService = inject(AllocatingService);
   changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
-  allocations: Allocation[]  | undefined;
+  allocations: Allocation[];
   filteredAllocationList: Allocation[];
+  participantsRequested: number;
 
   constructor() {
     this.allocations = [];
     this.filteredAllocationList = this.allocations;
+    this.participantsRequested = 0;
   }
   
 
@@ -28,7 +30,8 @@ export class BreakoutRooms {
       this.filteredAllocationList = [];
       return;
     }
-    this.allocatingService.getAllocationsByParticipants(parseInt(numberOfParticipants)).then((allocations) => {
+    this.participantsRequested = parseInt(numberOfParticipants);
+    this.allocatingService.getAllocationsByParticipants(this.participantsRequested).then((allocations) => {
       this.filteredAllocationList = allocations.map((allocation) => new Allocation(allocation));
       this.changeDetectorRef.markForCheck();
       console.log(this.filteredAllocationList);

@@ -11,7 +11,7 @@
         <div id="accordion">
             <!-- <p>We have {{allocationList()|length}} possible allocation(s):</p> -->
             @for (allocation of allocationList(); track $index) {
-                <app-allocation-tile [allocation]="allocation" />
+                <!-- <app-allocation-tile [allocation]="allocation" /> -->
             }
             @empty {
                 <p>We have no allocations for those specifications, try with different parameters below.</p>
@@ -25,3 +25,34 @@
       </a>
     </div>  
   </div>
+<h3>Matching Allocations for {{ numberOfParticipants() }} participants</h3>
+<mat-accordion class="example-headers-align">
+  @for (allocation of allocationList(); track $index) {
+    <mat-expansion-panel [expanded]="step() === $index" (opened)="setStep($index)" hideToggle>
+      
+      
+      <mat-expansion-panel-header>
+        <mat-panel-title> #{{ $index+1 }} </mat-panel-title>
+        <mat-panel-description>
+          {{ allocation.display }}
+        </mat-panel-description>
+      </mat-expansion-panel-header>
+
+      <mat-action-row>
+        <mat-list role="list">
+          @for (round of allocation.matching; track $index) {
+            <mat-list-item role="listitem">Round {{$index+1}}: {{ round | niceDisplayImpure }}</mat-list-item>
+          }
+        </mat-list>
+      </mat-action-row>
+
+      <!-- <mat-action-row>
+        <button matButton (click)="nextStep()">Next</button>
+      </mat-action-row> -->
+    </mat-expansion-panel>
+    
+  }
+  @empty {
+      <p>We have no allocations for those specifications, try with different parameters below.</p>
+  }
+</mat-accordion>
