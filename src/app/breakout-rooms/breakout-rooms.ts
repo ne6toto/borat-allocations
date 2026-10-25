@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject, ChangeDetectorRef } from '@angular/core';
 import { AllocationResults } from '../allocation-results/allocation-results';
 import { Allocation } from '../allocation';
 import { AllocatingService } from '../allocating.service';
@@ -13,22 +13,25 @@ import { AllocatingService } from '../allocating.service';
 export class BreakoutRooms {
 
   allocatingService: AllocatingService = inject(AllocatingService);
-  allocations: Allocation[];
+  changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
+  allocations: Allocation[]  | undefined;
   filteredAllocationList: Allocation[];
 
   constructor() {
-    this.allocations = this.allocatingService.getAllAllocations();
+    this.allocations = [];
     this.filteredAllocationList = this.allocations;
   }
+  
 
   filterResults(numberOfParticipants: string) {
     if (!numberOfParticipants) {
       this.filteredAllocationList = [];
       return;
     }
-
-    this.filteredAllocationList = this.allocations.filter((allocation) =>
-      allocation?.numberOfParticipants === Number(numberOfParticipants),
-    );
+    this.allocatingService.getAllocationsByParticipants(parseInt(numberOfParticipants)).then((allocations) => {
+      this.filteredAllocationList = allocations.map((allocation) => new Allocation(allocation));
+      this.changeDetectorRef.markForCheck();
+      console.log(this.filteredAllocationList);
+    });
   }
 } 

@@ -11,5 +11,5 @@ import { AllocationTile } from '../allocation-tile/allocation-tile';
 })
 export class AllocationResults {
 
-  allocationList = input.required<Allocation[]>();
+  allocationList = input.required<Allocation[] | undefined>();
 }
