@@ -1,4 +1,4 @@
-import { NiceDisplayImpurePipe } from './nice-display-impure-pipe';
+import { NiceDisplayImpurePipe } from './nice-display-impure.pipe';
 
 describe('NiceDisplayImpurePipe', () => {
   it('create an instance', () => {

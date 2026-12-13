@@ -1,0 +1,43 @@
+<div class="info-text">
+  
+  <h1>BoRAT - Breakout Room Allocation schedule Tool</h1>
+  <p>Scheduling a tennis tournament? Looking to divide the students you teach into groups?</p>
+  <p>You can use BoRAT to generate allocation schedules, so that no two participants are paired with each other more than once.</p>
+  <h2>Getting started</h2>
+  <p>To generate an allocation schedule, simply specify:</p>
+  <ul>
+    <li>the number of students in your class</li>
+    <li>the desired number of rounds (optional)</li>
+  </ul>
+  
+  <p>Note that you do not specify the  size of the groups: the system will automatically generate
+    <a href="#allocation-description" target="_self">good balanced allocation schedules</a>. 
+    More than one allocation schedule may be available for your combination of class size and number of rounds.</p>
+  <p>Once an allocation schedule has been generated, if you wish, you will be able to associate 
+    the schedule with a list of student email addresses.</p>
+
+  <h2>We'd love to hear how you use our allocations!</h2>
+  <p>Please email us at alice.miller AT glasgow.ac.uk and let us know!</p>
+  <p>This tool is based on "Breakout Group Allocation Schedules and the Social Golfer Problem with Adjacent Group Sizes", 
+    by Alice Miller, Matthew Barr, William Kavanagh, Ivaylo Valkov and Helen C. Purchase. Published in the 
+    <a href="https://www.mdpi.com/2073-8994/13/1/13">Symmetry Journal</a>, December 2020. Please cite us if you use this tool.
+    The constructions used in this paper are also the subject of the following paper:
+    “Combinatorial solutions to the Social Golfer Problem and Social Golfer Problem with Adjacent Group Sizes”, 
+    by Alice Miller, Ivaylo Valkov and R. Julian R. Abel. Published in the 
+    <a href="https://doi.org/10.3390/sym18020269">Symmetry Journal</a>, January 2026.</p>
+
+  <h2 id="allocation-description">What exactly is an allocation schedule?</h2>
+  <p>For a set of v participants, a good balanced allocation schedule is a balanced allocation schedule for which:</p>
+  <ol>
+    <li>There are at most 2 group sizes,</li>
+    <li>Group sizes differ by at most 1,</li>
+    <li>Every round has the same distribution of group sizes,</li>
+    <li>If v ≥ 12 all groups have size at least 3,</li>
+    <li>If v ≥ 20 and there are two group sizes then all groups have size between 4 and 6.</li>
+  </ol>
+
+</div>
+
+<div class="get-started">
+  <a matButton="filled" [routerLink]="['/search']">Get Started</a>
+</div>

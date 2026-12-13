@@ -14,13 +14,14 @@ export class Parse {
   route: ActivatedRoute = inject(ActivatedRoute);
   allocatingService: AllocatingService = inject(AllocatingService);
   changeDetectorRef: ChangeDetectorRef = inject(ChangeDetectorRef);
+  allocationId: number;
   allocation: Allocation | undefined;
   manualForm = new FormGroup({
     emails: new FormControl(''),
   });
   constructor() {
-    const number = parseInt(this.route.snapshot.params['id']);
-    this.allocatingService.getAllocationById(number).then((allocation) => {
+    this.allocationId = parseInt(this.route.snapshot.params['id']);
+    this.allocatingService.getAllocationById(this.allocationId).then((allocation) => {
       this.allocation = allocation;
       this.changeDetectorRef.markForCheck();
     });

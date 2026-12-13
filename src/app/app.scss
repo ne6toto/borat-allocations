@@ -1,0 +1,22 @@
+app-navigation{
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+app-borat-footer{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+}
+
+.content{
+  padding-top: 56px;
+  padding-bottom: 56px;
+  padding-left: 15px;
+  padding-right: 15px;
+}
