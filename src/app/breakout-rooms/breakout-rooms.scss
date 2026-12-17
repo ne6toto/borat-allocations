@@ -1,8 +1,28 @@
-.participants-form {
-  min-width: 150px;
-  width: 100%;
+@use '@angular/material' as mat;
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+.query-card {
+  @include mat.card-overrides((
+    outlined-container-color: aliceblue,
+  ));
+}
+
+mat-card-title {
+  margin-bottom: 16px;
+}
+
+.query-card{
+  padding: 10px 16px 10px,
 }
 
 .participants-width {
   width: 100%;
+}
+
+h3 {
+    font-weight: 500;
+}
+
+.clear-results-button {
+    margin: 16px 0 10px;
 }

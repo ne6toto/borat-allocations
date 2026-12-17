@@ -1,0 +1,31 @@
+@use '@angular/material' as mat;
+
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+.results-card {
+  @include mat.card-overrides((
+    outlined-container-color: var(--mat-sys-primary-container),
+  ));
+}
+
+mat-card-title {
+  margin-bottom: 16px;
+}
+
+// doesnt do anything right now, need to fix so that very big allocations get displayed rather than being hidden
+.rounds-display {
+  text-overflow: clip;
+  overflow: auto;
+}
+  
+.results-card{
+  padding: 10px 16px 10px;
+  margin: 10px 0 10px;
+}
+
+h3 {
+    font-weight: 500;
+}
+
+.clear-results-button {
+    margin: 10px 0 0;
+}

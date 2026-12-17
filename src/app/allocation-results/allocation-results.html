@@ -1,39 +1,35 @@
-<h3>Matching Allocations for {{ numberOfParticipants() }} participants</h3>
-<mat-accordion class="example-headers-align">
-  @for (allocation of allocationList(); track $index) {
+<mat-card appearance="outlined" class="results-card">
+  <mat-card-header>
+    <mat-card-title>Matching Allocations for {{ numberOfParticipants() }} participants</mat-card-title>
+  </mat-card-header>
+  <mat-accordion class="results-accordion">
+    @for (allocation of allocationList(); track $index) {
     <mat-expansion-panel [expanded]="step() === $index" (opened)="setStep($index)" hideToggle>
-      
-      
+
       <mat-expansion-panel-header>
         <mat-panel-title> #{{ $index+1 }} </mat-panel-title>
         <mat-panel-description>
           {{ allocation.display }}
         </mat-panel-description>
       </mat-expansion-panel-header>
-
+      
+      <mat-list role="list">
+        @for (round of allocation.matching; track $index) {
+        <mat-list-item role="listitem" class="rounds-display">Round {{$index+1}}: {{ round | niceDisplayImpure }}</mat-list-item>
+        }
+      </mat-list>
+      
       <mat-action-row>
-        <mat-list role="list">
-          @for (round of allocation.matching; track $index) {
-            <mat-list-item role="listitem">Round {{$index+1}}: {{ round | niceDisplayImpure }}</mat-list-item>
-          }
-          <mat-list-item role="listitem">
-            <section>
-              <div class="example-button-row">
-                <a matButton="filled" [routerLink]="['/parse', allocation.id]">Download allocations</a>
-                <a matButton="filled" [routerLink]="['/parse', allocation.id]">Parse email addresses</a>
-              </div>
-            </section>
-          </mat-list-item>
-        </mat-list>
+        <a matButton="filled" [routerLink]="['/parse', allocation.id]">Download allocations</a>
+        <a matButton="filled" [routerLink]="['/parse', allocation.id]">Parse email addresses</a>
       </mat-action-row>
-
-      <!-- <mat-action-row>
-        <button matButton (click)="nextStep()">Next</button>
-      </mat-action-row> -->
     </mat-expansion-panel>
-  }
-  @empty {
-    <p>We have no allocations for those specifications, try with different parameters below.</p>
-  }
-  <button matButton="filled">Clear search</button>
-</mat-accordion>
+    }
+    @empty {
+    <p>We have no allocations for those specifications, try changing the parameters above.</p>
+    }
+    <mat-card-actions align="start">
+      <button matButton="filled" class="clear-results-button" (click)="onClearSearch()">Clear Search</button>
+    </mat-card-actions>
+  </mat-accordion>
+</mat-card>
