@@ -13,15 +13,13 @@ export class AllocatingService {
     async getAllocationsByParticipants(num: number): Promise<AllocationRaw[]> {
       const data = await fetch(`${this.url}/raw/${num}`);
       const resultJson = await data.json();
-      console.log(resultJson.allocations);
       // The data is currently returned as an object with a key "allocations" that contains the array of results
       return (await resultJson.allocations) ?? {};
     }
 
-    async getAllocationById(id: number): Promise<Allocation | undefined> {
+    async getAllocationById(id: number): Promise<AllocationRaw> {
       const data = await fetch(`${this.url}/raw_id/${id}`);
       const resultJson = await data.json();
-      console.log(resultJson);
       return resultJson ?? {};
     }
 

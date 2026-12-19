@@ -20,7 +20,7 @@
       </mat-list>
       
       <mat-action-row>
-        <a matButton="filled" [routerLink]="['/parse', allocation.id]">Download allocations</a>
+        <button matButton="filled" (click)="downloadAllocation(allocation)">Download this allocation</button>
         <a matButton="filled" [routerLink]="['/parse', allocation.id]">Parse email addresses</a>
       </mat-action-row>
     </mat-expansion-panel>
