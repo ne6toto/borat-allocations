@@ -7,8 +7,8 @@ export class AllocatingService {
     // changeDetection: ChangeDetectionStrategy.Eager,
 
     
-  // url = "https://breakoutroom.pythonanywhere.com/allocate";
-  url = "http://127.0.0.1:8000/allocate";
+  url = "https://breakoutroom.pythonanywhere.com/allocate";
+  // url = "http://127.0.0.1:8000/allocate";
   
     async getAllocationsByParticipants(num: number): Promise<AllocationRaw[]> {
       const data = await fetch(`${this.url}/raw/${num}`);
